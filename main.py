@@ -1,4 +1,4 @@
-from analysis import total_expenses,average_daily_expense
+from analysis import total_expenses
 from storage import delete_expense,add_expense,view_expenses,read_expense,edit_expense
 expenses = []
 read_expense(expenses)
@@ -9,24 +9,21 @@ while True:
     print("2.Delete an expense")
     print("3.View Expenses")
     print("4.Total spent amount")
-    print("5.Average daily expenses")
-    print("6.Edit an expense")
-    print("7.Exit")
+    print("5.Edit an expense")
+    print("6.Exit")
 
     choice = input("\nEnter your choice: ").strip()
     if choice == '1':
         add_expense(expenses)
     elif choice == '2':
-        delete_expense()
+        delete_expense(expenses)
     elif choice=='3':
-        view_expenses()
+        view_expenses(expenses)
     elif choice=='4':
         print(f"The total amount spent is: {total_expenses()}")
     elif choice=='5':
-        print(f"Average amount spent daily is: {average_daily_expense()}")
-    elif choice=='6':
-        edit_expense()
-    elif choice == '7':
+        edit_expense(expenses)
+    elif choice == '6':
         print("Goodbye!!!!")
         break
     else:

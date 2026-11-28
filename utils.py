@@ -6,29 +6,14 @@ def get_amount():
         amount = input("Enter the amount: ")
         try:
             amount = float(amount)
-            if amount<0:
+            if amount<=0:
                 print("Please enter a positive amount: ")
             else:
                 return amount
         except ValueError:
             print("Please enter a valid amount")
 
-def write_expense(expenses):
-    with open('expenses.csv','w',newline='') as csvf:
-        headers = ['Amount','Category','Description','Date']
-        wrt = csv.DictWriter(csvf,fieldnames=headers)
-        wrt.writeheader()
-        wrt.writerows(expenses)
 
-def read_expense(expenses):
-    try:
-        with open('expenses.csv','r',newline='') as csvf:
-            reader = csv.DictReader(csvf)
-            for row in reader:
-                row['Amount'] = float(row['Amount'])
-                expenses.append(row)
-    except FileNotFoundError:
-        pass
 
 
 

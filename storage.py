@@ -1,11 +1,10 @@
-import pandas as pd
 import csv
-from utils import get_amount,get_date,get_text,write_expense,read_expense
+from utils import get_amount,get_date,get_text
 
 
-def delete_expense():
-    data=pd.read_csv('expenses.csv')
+def delete_expense(expenses):
     while True:
+        view_expenses(expenses)
         row_index=input("Enter index of expense you want to delete: (or r to return): ")
         if(row_index)=='r':
             break
@@ -13,11 +12,11 @@ def delete_expense():
 
             try:
                 row_index=int(row_index)
-                if row_index not in data.index:
+                if row_index <0 or row_index>=len(expenses):
                     print("Index not found!!")
                 else:
-                    data=data.drop(index=row_index).reset_index(drop=True)
-                    data.to_csv('expenses.csv',index=False)
+                    expenses.pop(row_index)
+                    write_expense(expenses)
                     print("Expense deleted ")
                 
             except ValueError:
@@ -39,28 +38,49 @@ def add_expense(expenses):
 
 
 
-def view_expenses():
-    data=pd.read_csv('expenses.csv')
-    print(data)
+def view_expenses(expenses):
+    if not expenses:
+        print("No expenses added yet....")
+    else:
+        print("=======Expense List=======")
+        print(f"{'Index':<6}{'Amount':>10}{'Category':>15}{'Description':>20}{'Date':>10}")
+        for index,expense in enumerate(expenses):
+            print(f"{index:<6}|{expense['Amount']:>10}|{expense['Category']:>15}|{expense['Description']:>20}|{expense['Date']:>10}")
 
-def edit_expense():
-    data=pd.read_csv('expenses.csv')
+def edit_expense(expenses):
+    view_expenses(expenses)
     row_index=input("Enter index of expense you want to edit: ")
     try:
         row_index=int(row_index)
-        if row_index not in data.index:
+        if row_index <0 or row_index>=len(expenses):
             print("Index not found!!")
         else:
-            data.loc[row_index,"Amount"]=get_amount()
-            data.loc[row_index,"Category"]=get_text("Enter the category")
-            data.loc[row_index,"Description"]=get_text("Enter the description")
-            data.loc[row_index,"Date"]=get_date()
-            data.to_csv('expenses.csv',index=False)
+            expenses[row_index]['Amount']=get_amount()
+            expenses[row_index]['Category']=get_text("Enter the category: ")
+            expenses[row_index]['Description']=get_text("Enter the description: ")
+            expenses[row_index]['Date']=get_date()
+            write_expense(expenses)
             print("Expense edited succesfully")
-
-
     except ValueError:
         print("Please enter a valid number!!!")
+
+
+def write_expense(expenses):
+    with open('expenses.csv','w',newline='') as csvf:
+        headers = ['Amount','Category','Description','Date']
+        wrt = csv.DictWriter(csvf,fieldnames=headers)
+        wrt.writeheader()
+        wrt.writerows(expenses)
+
+def read_expense(expenses):
+    try:
+        with open('expenses.csv','r',newline='') as csvf:
+            reader = csv.DictReader(csvf)
+            for row in reader:
+                row['Amount'] = float(row['Amount'])
+                expenses.append(row)
+    except FileNotFoundError:
+        pass
 
 
 
