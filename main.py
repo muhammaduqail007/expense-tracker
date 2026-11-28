@@ -4,7 +4,7 @@ expenses = []
 read_expense(expenses)
 while True:
 
-    print("========Expense Tracker========")
+    print("=========Expense Tracker=========")
     print("1.Add Expense")
     print("2.Delete an expense")
     print("3.View Expenses")
