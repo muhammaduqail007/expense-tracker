@@ -1,15 +1,15 @@
 from datetime import datetime
-import csv
+import math
 
 def get_amount():
     while True:
         amount = input("Enter the amount: ")
         try:
-            amount = float(amount)
-            if amount<=0:
-                print("Please enter a positive amount: ")
+            amount=float(amount)
+            if amount>=0.01 and math.isfinite(amount):
+                return round(amount, 2)
             else:
-                return amount
+                print("Please Enter a valid positive number.")
         except ValueError:
             print("Please enter a valid amount")
 
