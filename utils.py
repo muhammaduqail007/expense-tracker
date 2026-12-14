@@ -29,11 +29,14 @@ def get_text(text):
 
 def get_date():
     while True:
-        dat = input("Enter date (yyyy-mm-dd): ").strip()
-        try:
-            datetime.strptime(dat, "%Y-%m-%d")
-            return dat
-        except ValueError:
-            print("Please enter valid date according to given format!")
-                
+        dat = input("Enter date (yyyy-mm-dd) or Press Enter  for today: ").strip()
+        if not dat:
+            return datetime.today().strftime("%Y-%m-%d")
+        else:
+            try:
+                datetime.strptime(dat, "%Y-%m-%d")
+                return dat
+            except ValueError:
+                print("Please enter valid date according to given format!")
+                    
 
