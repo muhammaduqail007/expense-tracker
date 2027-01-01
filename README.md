@@ -1,71 +1,62 @@
-# ExpenseTrack 
+# ExpenseTrack 💸
 
-A modular command-line expense tracker built with Python to practice software engineering fundamentals, file persistence, and clean code organization.
+A modular command-line expense and income tracker built with Python to practice software engineering fundamentals, defensive file persistence, and clean code organization.
 
 ## Features
 
-- Add expenses (including batch entry) with amount, category, description, and date.
-- View saved expenses in an indexed, column-aligned CLI table.
-- Edit and delete existing expenses by index.
-- Calculate total spending using `pandas` and sort expenses by amount (ascending or descending).
-- Validate user input (finite positive amounts `>= 0.01`, non-empty text, and `YYYY-MM-DD` dates).
-- Persist expenses to `expenses.csv` using Python's `csv` module (`DictReader` / `DictWriter`) and reload them on startup.
+- **Transaction Types:** Record both `income` and `expense` entries with case-insensitive input validation, stored normalized in lowercase.
+- **Full CRUD Management:** Add entries (with batch entry), view them in an indexed, column-aligned CLI table, edit by index, and delete by index (with `'r'` to cancel).
+- **Financial Summary & Sorting:** View total income, total expenses, and net balance (formatted to 2 decimal places) via a submenu, and sort transactions by amount (ascending/descending) without altering the saved order.
+- **Input Validation:** Enforces finite positive amounts (`>= 0.01`, rounded to 2 decimals), non-empty text, valid `YYYY-MM-DD` dates (or press Enter for today's date), and valid transaction types (`income` or `expense`).
+- **Defensive CSV Persistence:** Reads and writes `expenses.csv` in UTF-8 using Python's `csv` module (`DictReader` / `DictWriter`), validates headers against the expected 5 columns, trims whitespace and normalizes `'Type'` to lowercase on load, skips malformed rows, and warns on invalid data or headers.
 
 ## Project Structure
 
-- `main.py` — Application entry point and CLI menu loop.
-- `storage.py` — Expense CRUD operations (add, view, edit, delete) and CSV persistence.
-- `utils.py` — Input validation helpers (`get_amount`, `get_text`, `get_date`).
-- `analysis.py` — Spending calculations (`total_expenses`) and amount sorting (`sort_expenses`).
-- `requirements.txt` — Direct project dependencies.
-- `expenses.csv` — Persistent CSV storage file generated at runtime.
+- `main.py` — Application entry point, CLI menu loop, and totals submenu.
+- `storage.py` — CRUD operations, CLI table display, and validated CSV persistence (`DictReader` / `DictWriter`).
+- `utils.py` — Input validation helpers (`get_amount`, `get_text`, `get_date`, `get_type`).
+- `analysis.py` — Financial totals (`total_amount`) using `pandas` and non-destructive sorting (`sort_expenses`).
+- `requirements.txt` — Direct third-party dependencies (`pandas`).
 
 ## Built With
 
-- Python (Standard Library: `csv`, `datetime`, `math`)
-- `pandas`
+- Python 3 (Standard Library: `csv`, `datetime`, `math`)
+- `pandas` (see `requirements.txt`)
 - Git and GitHub
 
 ## How to Run
 
 1. Clone this repository:
-
    ```bash
-   git clone https://github.com/muhammaduqail007/expense-tracker.git
+   git clone [https://github.com/muhammaduqail007/expense-tracker.git](https://github.com/muhammaduqail007/expense-tracker.git)
    ```
-
 2. Open the project folder:
-
    ```bash
    cd expense-tracker
    ```
-
 3. Create and activate a virtual environment, then install dependencies:
-
    ```bash
    python -m venv .venv
    # Windows PowerShell:
    .venv\Scripts\Activate.ps1
-   # macOS/Linux:
+   # macOS / Linux:
    source .venv/bin/activate
-
    pip install -r requirements.txt
    ```
-
 4. Run the program:
-
    ```bash
    python main.py
    ```
 
 ## What I'm Learning
 
-I'm using this project to practice modular Python architecture, CRUD operations on lists of dictionaries, input validation, CSV file handling, and Git feature-branch workflows.
+I'm using this project to practice modular Python design, CRUD operations on lists of dictionaries, defensive input and CSV validation, basic financial analysis with `pandas`, and Git feature-branch workflows.
 
 ## Future Improvements
 
-- Search and filter expenses by category or date.
-- Calculate additional spending metrics (true daily average and category breakdowns) using `pandas`.
-- Create spending visualizations using `Matplotlib`.
+- True daily spending averages and category breakdowns using `pandas`.
+- Spending charts and visualizations using Matplotlib.
+- Search and filter by category, date, or transaction type.
+- Display truncation for very long descriptions.
 
-**Status:** In progress 🚧k
+**Status:** In progress 🚧

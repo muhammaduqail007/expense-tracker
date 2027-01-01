@@ -29,14 +29,21 @@ def get_text(text):
 
 def get_date():
     while True:
-        dat = input("Enter date (yyyy-mm-dd) or Press Enter  for today: ").strip()
+        dat = input("Enter date (YYYY-MM-DD) or Press Enter for today: ").strip()
         if not dat:
             return datetime.today().strftime("%Y-%m-%d")
         else:
             try:
-                datetime.strptime(dat, "%Y-%m-%d")
-                return dat
+                date = datetime.strptime(dat, "%Y-%m-%d")
+                return date.strftime("%Y-%m-%d")
             except ValueError:
                 print("Please enter valid date according to given format!")
-                    
 
+
+def get_type():
+    while True:
+        transaction = get_text("Enter Transaction type (Income or Expense): ").lower()
+        if transaction == 'income' or transaction == 'expense':
+            return transaction
+        else:
+            print("Please enter a valid transaction type!")
